@@ -123,8 +123,12 @@
 </div>
 </div>
 </div>
-<form action="mailto:ContactKellum@Gmail.com" method="post" enctype="text/plain" data-mailto="ContactKellum@Gmail.com" class="h-drop" style="flex: 5 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<form action="https://api.web3forms.com/submit" method="post" data-send class="h-drop" style="flex: 5 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-family: Cardo, 'Songti TC', PMingLiU, 'Noto Serif CJK TC', 'Noto Serif TC', serif; font-size: 32px; line-height: 38px; font-weight: 400">傳訊息給我</h2>
+<input type="hidden" name="access_key" value="5ee012ec-94ec-4338-b64e-b25a78c6c663">
+<input type="hidden" name="subject" value="New message from kellumjones.com">
+<input type="hidden" name="from_name" value="kellumjones.com">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 16px">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
 <label for="c-name" style="font-size: 15px; line-height: 20px; font-weight: 500">姓名</label>
@@ -138,10 +142,10 @@
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="c-about" style="font-size: 15px; line-height: 20px; font-weight: 500">這次來信想談什麼？</label>
 <select id="c-about" name="about" style="min-height: 48px; box-sizing: border-box; width: 100%; padding: 12px 16px; border: 1px solid #857f6b; border-radius: 3px; background: #faf7ec; color: #000807; font-family: inherit; font-size: 18px; line-height: 24px">
-<option>邀約演出</option>
-<option>課程</option>
-<option>Understory Duo</option>
-<option>其他</option>
+<option value="Booking a performance">邀約演出</option>
+<option value="Lessons">課程</option>
+<option value="Understory Duo">Understory Duo</option>
+<option value="Something else">其他</option>
 </select>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -151,6 +155,11 @@
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
 <button type="submit" class="btn" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 24px; border: 0; border-radius: 3px; background: #000807; color: #f0ead6; text-decoration: none; font-family: inherit; font-size: 15px; line-height: 20px; font-weight: 500; cursor: pointer">送出訊息</button>
 <span style="font-size: 15px; line-height: 22px; color: #5c584b">我會在兩個工作天內回覆。</span>
+</div>
+<div class="form-status" role="status" aria-live="polite">
+<p data-state="sending" hidden style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; color: #5c584b">傳送中…</p>
+<p data-state="sent" hidden style="margin: 0; padding: 16px 20px; border-left: 3px solid #7a2531; background: #faf7ec">謝謝，訊息已送出，我會盡快回覆。</p>
+<p data-state="failed" hidden style="margin: 0; padding: 16px 20px; border-left: 3px solid #7a2531; background: #faf7ec">訊息未能送出。請再試一次，或直接寫信到 <a href="mailto:ContactKellum@Gmail.com">ContactKellum@Gmail.com</a>.</p>
 </div>
 </form>
 </section>

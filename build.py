@@ -115,6 +115,7 @@ REPLY_TIME = esc(SITE.get('reply_time', '').strip()) or '[a few days]'
 NEWS_TEXT = esc(SITE.get('newsletter_text', '').strip()) or 'Posts on practice, the German bow and new music for bass.'
 NEWS_ACTION = esc(SITE.get('newsletter_action', '').strip())
 FORM_ACTION = esc(SITE.get('contact_form_action', '').strip())
+FORM_KEY = esc(SITE.get('contact_form_key', '').strip())        # Web3Forms access key: public by design, it only says which inbox gets the messages
 HAS_VIDEO = bool(YOUTUBE or PERF.get('videos'))
 
 
@@ -1037,7 +1038,15 @@ def reach(label, heading, text):
 
 
 def build_contact():
-    if FORM_ACTION:
+    hidden = ''
+    if FORM_ACTION and FORM_KEY:          # Web3Forms: the page sends the message itself and says when it has gone
+        form_open = f'<form action="{FORM_ACTION}" method="post" data-send'
+        hidden = f"""
+<input type="hidden" name="access_key" value="{FORM_KEY}">
+<input type="hidden" name="subject" value="New message from kellumjones.com">
+<input type="hidden" name="from_name" value="kellumjones.com">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">"""
+    elif FORM_ACTION:
         form_open = f'<form action="{FORM_ACTION}" method="post"'
     elif EMAIL:
         form_open = f'<form action="mailto:{esc(EMAIL)}" method="post" enctype="text/plain" data-mailto="{esc(EMAIL)}"'
@@ -1060,7 +1069,7 @@ def build_contact():
 </div>
 </div>
 {form_open} class="h-drop" style="flex: 5 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 style="{H2S}">Send a message</h2>
+<h2 style="{H2S}">Send a message</h2>{hidden}
 <div style="display: flex; flex-wrap: wrap; gap: 24px 16px">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
 <label for="c-name" style="{LABEL}">Name</label>
@@ -1074,10 +1083,10 @@ def build_contact():
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="c-about" style="{LABEL}">What is this about?</label>
 <select id="c-about" name="about" style="{FIELD}">
-<option>Booking a performance</option>
-<option>Lessons</option>
-<option>Understory Duo</option>
-<option>Something else</option>
+<option value="Booking a performance">Booking a performance</option>
+<option value="Lessons">Lessons</option>
+<option value="Understory Duo">Understory Duo</option>
+<option value="Something else">Something else</option>
 </select>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -1087,6 +1096,11 @@ def build_contact():
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
 <button type="submit" class="btn" style="{BTN}">Send message</button>
 <span style="font-size: 15px; line-height: 22px; color: {MUTED}">I reply within {REPLY_TIME}.</span>
+</div>
+<div class="form-status" role="status" aria-live="polite">
+<p data-state="sending" hidden style="margin: 0; {META}">Sending…</p>
+<p data-state="sent" hidden style="margin: 0; padding: 16px 20px; border-left: 3px solid {OXINK}; background: {FIELDBG}">Thank you. Your message has been sent, and I will reply soon.</p>
+<p data-state="failed" hidden style="margin: 0; padding: 16px 20px; border-left: 3px solid {OXINK}; background: {FIELDBG}">Your message could not be sent. Please try again, or write to me directly at <a href="{EMAIL_HREF}">{EMAIL_LABEL}</a>.</p>
 </div>
 </form>
 </section>"""

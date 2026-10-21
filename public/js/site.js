@@ -140,6 +140,31 @@
     }
   }
 
+  // Contact form through a form service: send it from the page and say when it has gone.
+  var sendForm = document.querySelector('form[data-send]');
+  if (sendForm && window.fetch && window.FormData) {
+    var show = function (state) {
+      sendForm.querySelectorAll('.form-status [data-state]').forEach(function (p) { p.hidden = p.getAttribute('data-state') !== state; });
+    };
+    sendForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var button = sendForm.querySelector('button[type="submit"]');
+      var data = new FormData(sendForm);
+      var about = sendForm.elements.about ? sendForm.elements.about.value : '';
+      data.set('subject', 'kellumjones.com: ' + (about || 'New message') + ' (' + (document.documentElement.lang || 'en') + ')');
+      button.disabled = true;
+      show('sending');
+      fetch(sendForm.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.success) { sendForm.reset(); show('sent'); }
+          else { show('failed'); }
+        })
+        .catch(function () { show('failed'); })
+        .then(function () { button.disabled = false; });
+    });
+  }
+
   // Contact form: with no form service set, hand the message to the visitor's mail app.
   var form = document.querySelector('form[data-mailto]');
   if (form) {

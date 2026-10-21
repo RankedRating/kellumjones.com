@@ -7,6 +7,7 @@
   "press_kit": "",
   "newsletter_action": "",
   "newsletter_text": "Posts on practice, the German bow and new music for bass. Something personal from me~~",
-  "contact_form_action": "",
-  "reply_time": "two business days"
+  "contact_form_action": "https://api.web3forms.com/submit",
+  "reply_time": "two business days",
+  "contact_form_key": "5ee012ec-94ec-4338-b64e-b25a78c6c663"
 }

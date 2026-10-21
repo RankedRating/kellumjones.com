@@ -181,5 +181,8 @@
  "Blog archive": "博客存档",
  "Posts (RSS feed)": "文章（RSS）",
  "Older posts": "更早的文章",
- "About this notebook": "关于这本笔记"
+ "About this notebook": "关于这本笔记",
+ "Sending…": "发送中…",
+ "Thank you. Your message has been sent, and I will reply soon.": "谢谢，消息已发送，我会尽快回复。",
+ "Your message could not be sent. Please try again, or write to me directly at": "消息未能发送。请再试一次，或直接发邮件到"
 }

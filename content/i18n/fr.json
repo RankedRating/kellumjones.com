@@ -181,5 +181,8 @@
  "Blog archive": "Archives du blog",
  "Posts (RSS feed)": "Articles (flux RSS)",
  "Older posts": "Articles plus anciens",
- "About this notebook": "À propos de ce carnet"
+ "About this notebook": "À propos de ce carnet",
+ "Sending…": "Envoi en cours…",
+ "Thank you. Your message has been sent, and I will reply soon.": "Merci. Votre message a bien été envoyé, je vous répondrai bientôt.",
+ "Your message could not be sent. Please try again, or write to me directly at": "Votre message n’a pas pu être envoyé. Veuillez réessayer, ou m’écrire directement à"
 }

@@ -178,5 +178,8 @@
  "Blog archive": "Архив блога",
  "Posts (RSS feed)": "Записи (RSS)",
  "Older posts": "Более ранние записи",
- "About this notebook": "Об этой записной книжке"
+ "About this notebook": "Об этой записной книжке",
+ "Sending…": "Отправка…",
+ "Thank you. Your message has been sent, and I will reply soon.": "Спасибо. Ваше сообщение отправлено, я скоро отвечу.",
+ "Your message could not be sent. Please try again, or write to me directly at": "Не удалось отправить сообщение. Попробуйте еще раз или напишите мне напрямую:"
 }

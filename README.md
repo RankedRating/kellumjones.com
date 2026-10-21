@@ -148,7 +148,7 @@ Run `python3 build.py --check`. It lists every bracketed placeholder still on th
 - [ ] Add real performances and videos
 - [ ] Write the next posts. The first one, on the German bow, is published in all eleven languages; the other three are hidden drafts
 
-The contact form opens the visitor's mail app with the message filled in. To have messages sent from the page instead, set `contact_form_action` in `content/site.json` to the address a form service gives you.
+The contact form sends messages through Web3Forms to the Gmail address the access key was made with: `contact_form_action` is `https://api.web3forms.com/submit` and `contact_form_key` is the access key, both in `content/site.json`. The key is public by design; it only says which inbox gets the messages. Each message's subject reads "kellumjones.com: <topic> (<language>)". With both settings empty, the form falls back to opening the visitor's mail app.
 
 ## Photos
 

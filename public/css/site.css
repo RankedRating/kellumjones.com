@@ -193,3 +193,6 @@ details.archive > summary::-webkit-details-marker { display: none; }
 details.archive > summary::before { content: ''; flex: none; width: 6px; height: 6px; margin-right: 6px; border-right: 1.5px solid #7a2531; border-bottom: 1.5px solid #7a2531; transform: rotate(-45deg); transition: transform 0.15s; }
 details.archive[open] > summary::before { transform: rotate(45deg); }
 details.archive a:hover { color: #7a2531; }
+
+/* The contact form's trap for spam robots: hidden from people */
+.hp { display: none !important; }
