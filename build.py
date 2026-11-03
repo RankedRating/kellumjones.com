@@ -415,7 +415,8 @@ def past_row(item=None):
     if item:
         d = parse_date(item.get('date'))
         when = f'{MONTHS[d.month - 1][:3]} {d.day}' if d else ''
-        what = ': '.join(x for x in [esc(item.get('composer')), esc(item.get('work'))] if x)
+        # composer and work as separate pieces of text, so each is translated on its own
+        what = '<span>: </span>'.join(f'<span>{x}</span>' for x in [esc(item.get('composer')), esc(item.get('work'))] if x)
         where = esc(item.get('venue'))
     else:
         when, what, where = '[Day month]', '[Composer: work title]', '[Venue, city]'
