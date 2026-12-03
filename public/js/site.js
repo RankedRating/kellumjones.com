@@ -121,8 +121,9 @@
       if (have[code]) best = code;
     }
     if (best && best !== here) {
-      var offer = document.createElement('div');
+      var offer = document.createElement('aside');
       offer.className = 'lang-offer';
+      offer.setAttribute('aria-label', panel.getAttribute('aria-label') || 'Language');
       var go = document.createElement('a');
       go.href = have[best].getAttribute('href');
       go.lang = have[best].lang;

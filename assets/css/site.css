@@ -196,3 +196,6 @@ details.archive a:hover { color: #7a2531; }
 
 /* The contact form's trap for spam robots: hidden from people */
 .hp { display: none !important; }
+
+/* Text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -171,3 +171,7 @@ Eggshell ground (`#f0ead6`), black ink (`#000807`), oxblood accent (`#6d1f2b` pa
 ## Fonts
 
 Cardo by David J. Perry and Jost by Owen Earl, both under the SIL Open Font License. The Cardo files are subset to Latin characters. Cardo has no Cyrillic letters, so on the Russian pages EB Garamond (Georg Duffner and Octavio Pardo, also SIL Open Font License) supplies them under Cardo's name; Jost has its own Cyrillic file. Browsers download the Cyrillic files only on pages that use them.
+
+## Privacy page
+
+`/privacy/` (built by `build_privacy()` in `build.py`) says exactly what the site does with visitors' information. Keep it true: if you add analytics, a newsletter service, YouTube videos or any other outside service, update that page and `PRIVACY_UPDATED` in the same change. Today the site sets no cookies, has no analytics or tracking, keeps only the chosen language in the visitor's browser, and sends contact-form messages through Web3Forms. The newsletter signup box stays hidden until `newsletter_action` is set.

@@ -56,8 +56,9 @@ PANEL_PAD_R = f'padding: 56px max({PAD}, calc(50cqw - 608px)) 56px clamp(16px, 3
 
 URL = {
     'home': '/', 'bio': '/biography/', 'perf': '/performances/', 'teach': '/teaching/',
-    'writing': '/writing/', 'duo': '/understory-duo/', 'contact': '/contact/',
+    'writing': '/writing/', 'duo': '/understory-duo/', 'contact': '/contact/', 'privacy': '/privacy/',
 }
+PRIVACY_UPDATED = 'December 3, 2026'     # change whenever the privacy page changes
 PRESS = '/images/press/'   # the larger files offered as downloads
 FADE = '<div class="p-fade" aria-hidden="true"></div>'   # melts the top of a rising photo into the header band
 IMG = {
@@ -163,7 +164,7 @@ PLAY_ICON = '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" 
 # ------------------------------------------------------------------ shared pieces
 GLOBE_ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.5"></circle><ellipse cx="10" cy="10" rx="3.6" ry="8.5"></ellipse><line x1="1.5" y1="10" x2="18.5" y2="10"></line></svg>'
 # %%...%% markers are filled in per language when the pages are written out (see emit_pages)
-LANG_BUTTON = f'<a href="#lang" class="lang-btn" data-lang-open aria-controls="lang" aria-label="Language" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: {EGG}; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 500">{GLOBE_ICON}<span class="lang-name" translate="no">%%LANG_NAME%%</span></a>'
+LANG_BUTTON = f'<a href="#lang" class="lang-btn" data-lang-open aria-controls="lang" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: {EGG}; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 500">{GLOBE_ICON}<span class="sr-only">Language</span> <span class="lang-name" translate="no">%%LANG_NAME%%</span></a>'
 MENU_BUTTON = f'<a href="#menu" data-menu-open aria-label="Open menu" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 4px; color: {EGG}; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 500"><span>Menu</span>{MENU_ICON}</a>'
 
 # The list that opens under the language button. It sits outside the header so the header cannot clip it.
@@ -233,7 +234,10 @@ FOOTER = f"""<footer class="on-dark" style="margin-top: auto; padding-top: clamp
 <a href="{INSTAGRAM}" style="{LINK}; color: {FOOT}">Instagram</a>
 <a href="{PRESS_KIT}" style="{LINK}; color: {FOOT}">Download press kit</a>
 </div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px">
+<a href="{URL['privacy']}" style="{LINK}; color: {FOOT}">Privacy</a>
 <p style="margin: 0; font-size: 15px; line-height: 24px; color: {HAIR}">© {YEAR} Kellum Jones</p>
+</div>
 </div>
 </div>
 </div>
@@ -255,6 +259,9 @@ NEWSLETTER = f"""<section aria-label="Newsletter" style="padding-top: clamp(96px
 </form>
 </div>
 </section>"""
+
+if not NEWS_ACTION:          # no newsletter service yet: show no signup box rather than one that collects nothing
+    NEWSLETTER = ''
 
 
 def cta(heading, text, button, href=None):
@@ -1098,6 +1105,7 @@ def build_contact():
 <button type="submit" class="btn" style="{BTN}">Send message</button>
 <span style="font-size: 15px; line-height: 22px; color: {MUTED}">I reply within {REPLY_TIME}.</span>
 </div>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: {MUTED}"><span>Your details are used only to reply to you.</span> <a href="{URL['privacy']}">How this site handles your information</a></p>
 <div class="form-status" role="status" aria-live="polite">
 <p data-state="sending" hidden style="margin: 0; {META}">Sending…</p>
 <p data-state="sent" hidden style="margin: 0; padding: 16px 20px; border-left: 3px solid {OXINK}; background: {FIELDBG}">Thank you. Your message has been sent, and I will reply soon.</p>
@@ -1106,6 +1114,48 @@ def build_contact():
 </form>
 </section>"""
     page(URL['contact'], 'Contact · Kellum Jones', 'Write to Kellum Jones about booking a performance, double bass lessons, or Understory Duo.', band('<span>Contact</span>', mark='trill'), main, current='contact')
+
+
+def build_privacy():
+    def sec(heading, *items, bullets=False):
+        body = ('<ul style="margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 12px; max-width: 640px">\n'
+                + '\n'.join(f'<li>{i}</li>' for i in items) + '\n</ul>') if bullets else '\n'.join(f'<p style="{P}; max-width: 640px">{i}</p>' for i in items)
+        return f"""<section style="display: flex; flex-direction: column; gap: 16px; padding-top: 40px; border-top: {RULE}">
+<h2 style="margin: 0; font-family: {SERIF}; font-size: clamp(28px, 3cqw, 36px); line-height: 1.15; font-weight: 400">{heading}</h2>
+{body}
+</section>"""
+    main = f"""<section style="{WRAP}; padding: 96px {PAD} 0; display: flex; flex-direction: column; gap: 40px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<p style="{LEAD}">This site collects as little as possible: nothing at all, unless you write to me.</p>
+<p style="{P}">This site belongs to Kellum Jones, double bassist and teacher, of Columbus, Georgia, USA.</p>
+</div>
+{sec('When you write to me',
+     'If you use the contact form, it sends your name, email address, topic and message to me through Web3Forms, a form service that delivers them to my email.',
+     'If you email me directly, I receive the same kind of information.',
+     'I use what you send only to reply to you and to arrange lessons or performances. I keep the emails as long as our correspondence needs them. I do not add you to any mailing list, and I do not sell or share your details.')}
+{sec('What this site does not do',
+     'It sets no cookies.',
+     'It uses no analytics, advertising or tracking of any kind.',
+     'It saves one setting in your own browser: the language you choose, so the site does not ask again. That setting stays on your device and is never sent to me.',
+     bullets=True)}
+{sec('Services this site relies on',
+     'Cloudflare hosts the site. Like any web host, it handles your IP address to deliver the pages and may keep technical logs for security.',
+     'Web3Forms delivers the contact form to my email.',
+     'Google Translate is used only if you choose a language under “Other languages (automatic translation)”. Google then fetches and translates the page for you.',
+     'Links to Instagram, and to YouTube once there are videos, take you to those services, under their own privacy policies.',
+     bullets=True)}
+{sec('Children',
+     'This site is not meant for children under 13 to use on their own. If you are under 13 and interested in lessons, please ask a parent or guardian to contact me.')}
+{sec('Your choices',
+     'You can ask me to show you, correct or delete anything you have sent me, and I will.',
+     f'<a href="{EMAIL_HREF}">{EMAIL_LABEL}</a>',
+     'Because the site does not track you, there is nothing to switch off, and browser “Do Not Track” signals change nothing here.')}
+{sec('Changes to this page',
+     'If this page changes, the date below changes with it.')}
+<p style="{META}">Last updated: <span>{PRIVACY_UPDATED}</span></p>
+</section>"""
+    page(URL['privacy'], 'Privacy · Kellum Jones', 'How kellumjones.com handles your information: what the contact form sends, and the cookies, analytics and tracking the site does not use.',
+         band('<span>Privacy</span>', mark='fermata'), main)
 
 
 def build_404():
@@ -1400,6 +1450,7 @@ if __name__ == '__main__':
     build_posts()
     build_duo()
     build_contact()
+    build_privacy()
     build_404()
     written = emit_pages()
     build_extras()
