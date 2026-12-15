@@ -380,10 +380,12 @@ def perf_row(item=None, last=False):
         link = f'<a href="{URL["perf"]}" style="{LINK}">Tickets and details</a>'
     # each note separated by " · " in the data goes on a line of its own
     with_html = ''.join(f'\n<span style="font-size: 15px; line-height: 24px; color: {MUTED}">{part}</span>' for part in with_.split(' · ')) if with_ else ''
+    # what kind of appearance it is, when that is not a concert, for example "Competition entry"
+    label = f'<span style="{META}">{esc(item["label"])}</span>\n' if item and item.get('label') else ''
     if item and item.get('program'):     # one event with several works: the event's name, then each work
-        what = f'<span style="font-family: {SERIF}; font-size: 22px; line-height: 30px">{esc(item.get("event"))}</span>{with_html}\n' + program_list(item['program'])
+        what = label + f'<span style="font-family: {SERIF}; font-size: 22px; line-height: 30px">{esc(item.get("event"))}</span>{with_html}\n' + program_list(item['program'])
     else:
-        what = f"""<span style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.01em">{composer}</span>
+        what = label + f"""<span style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.01em">{composer}</span>
 <span style="font-family: {SERIF}; font-size: 22px; line-height: 30px">{work}</span>{with_html}"""
     if day:
         when = f"""<span style="font-family: {SERIF}; font-size: 48px; line-height: 48px; color: {OXINK}">{day}</span>
@@ -663,7 +665,7 @@ def build_home():
 <div style="flex: 5 1 300px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
 <img src="{IMG['think']}" alt="Kellum Jones resting his chin on his hand" loading="lazy" style="width: 100%; max-width: 520px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 35% 50%">
 <h2 style="{H2}">Teaching</h2>
-<p style="margin: 0; max-width: 520px">Lessons start with how you hold the bow and how you listen. I teach students at every level, and I am on the double bass faculty of the LaGrange Youth Symphony Orchestra.</p>
+<p style="margin: 0; max-width: 520px">Lessons start with how you hold the bow and how you listen. I teach private lessons in person in Columbus, Georgia, and online, for students at every level and from any starting point. I am also on the double bass faculty of the LaGrange Youth Symphony Orchestra.</p>
 <a href="{URL['teach']}" style="{LINK}">Ask about lessons</a>
 </div>
 <div id="duo" class="h-drop-lg" style="flex: 7 1 380px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
@@ -788,7 +790,7 @@ def build_teach():
     main = f"""<section style="{WRAP}; padding: 96px {PAD} 0; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 48px clamp(32px, 10cqw, 128px)">
 <div style="flex: 7 1 420px; display: flex; flex-direction: column; gap: 24px">
 <p style="{LEAD}">Lessons start with how you hold the bow and how you listen.</p>
-<p style="{P}">I teach double bass at every level, and I will work with a student from any starting point. I am on the double bass faculty of the LaGrange Youth Symphony Orchestra, and I lead weekly technique sessions for students at the Schwob School of Music.</p>
+<p style="{P}">I teach private double bass lessons in person in Columbus, Georgia, and online, at every level and from any starting point. I am on the double bass faculty of the LaGrange Youth Symphony Orchestra, and I lead weekly technique sessions for students at the Schwob School of Music.</p>
 <p style="{P}">A student who studies with me can expect a foundation that holds under pressure, and the facility to achieve their goals. Students develop musicality and a strong understanding of the fundamentals of music.</p>
 <a href="{URL['contact']}" style="{LINK}">Ask about lessons</a>
 </div>
@@ -807,7 +809,8 @@ def build_teach():
 {detail('Where', 'In person in Columbus, Georgia, and online.')}
 {detail('Who', 'All levels, from any starting point.')}
 {detail('Length', 'Tailored to what each student needs.')}
-{detail('Rates', 'On request.', last=True)}
+{detail('Rates', 'On request.')}
+{detail('How to start', 'Write to me through the contact page or by email.', last=True)}
 </dl>
 </div>
 </section>

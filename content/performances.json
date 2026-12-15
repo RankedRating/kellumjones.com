@@ -1,20 +1,9 @@
 {
   "upcoming": [
     {
-      "date": "2026-11-19",
-      "composer": "Reinhold Glière",
-      "years": "1875–1956",
-      "work": "Intermezzo and Tarantella, from Four Pieces for double bass and piano",
-      "with": "Hsin Yeh, piano",
-      "venue": "Studio Theatre, RiverCenter, Columbus, Georgia",
-      "time": "5:00 pm",
-      "link": "",
-      "admission": "Free admission",
-      "duo": true
-    },
-    {
       "date": "2027-06-07",
       "date_end": "2027-06-08",
+      "label": "Competition entry",
       "event": "International Society of Bassists (ISB) Double Bass Competition",
       "with": "Hsin Yeh, piano",
       "venue": "University of New Mexico, Albuquerque, New Mexico",
@@ -60,6 +49,18 @@
     }
   ],
   "past": [
+    {
+      "date": "2026-11-19",
+      "composer": "Reinhold Glière",
+      "years": "1875–1956",
+      "work": "Intermezzo and Tarantella, from Four Pieces for double bass and piano",
+      "with": "Hsin Yeh, piano",
+      "venue": "Studio Theatre, RiverCenter, Columbus, Georgia",
+      "time": "5:00 pm",
+      "link": "",
+      "admission": "Free admission",
+      "duo": true
+    },
     {
       "date": "2026-11-02",
       "composer": "Antonín Dvořák",
